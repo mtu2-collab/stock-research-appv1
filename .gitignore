@@ -1,0 +1,15 @@
+# This file keeps generated caches, logs, runtime secrets, and dependency folders out of version control so the repository stays focused on source code and reproducible configuration.
+
+node_modules/
+.env
+logs/*.log
+logs/*.pid
+cache/latest.json
+cache/universe.json
+cache/last-manual-run.txt
+cache/raw/**/*.json
+data/*.sqlite
+data/*.sqlite-*
+exports/*.csv
+results/*.json
+tests/.tmp/

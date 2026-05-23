@@ -1,0 +1,30 @@
+{
+  "name": "stock-research-app",
+  "version": "1.0.0",
+  "description": "Production-quality stock research dashboard for small-cap AI and infrastructure suppliers.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/scripts/runScan.js",
+    "update-outcomes": "node src/scripts/updateOutcomes.js",
+    "inspect-db": "node src/scripts/inspectResearchDb.js",
+    "export-research": "node src/scripts/exportResearchData.js",
+    "test": "node tests/run-tests.js"
+  },
+  "keywords": [
+    "stocks",
+    "research",
+    "express",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "node-cron": "^4.2.1",
+    "yahoo-finance2": "^3.14.0"
+  }
+}

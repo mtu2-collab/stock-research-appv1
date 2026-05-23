@@ -1,0 +1,141 @@
+<!-- This file is the single-page dashboard shell for the stock research app, loading the chart libraries, layout containers, and frontend modules that render cached morning scan results into a fast, analyst-friendly view. -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Small-Cap AI Supply Chain Radar</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.6.1/build/global/luxon.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js" defer></script>
+    <script src="/js/formatters.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/charts.js" defer></script>
+    <script src="/js/ui.js" defer></script>
+    <script src="/js/latestControls.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Morning Research Dashboard</p>
+          <h1 id="app-title">Small-Cap AI Supply Chain Radar</h1>
+        </div>
+        <div class="header-meta">
+          <div class="timestamp-block">
+            <span class="timestamp-label">Last Updated</span>
+            <strong id="last-updated">Loading...</strong>
+          </div>
+          <div id="source-health" class="health-row"></div>
+          <div class="scan-controls">
+            <button id="run-scan-button" class="run-scan-button" type="button">Run Scan</button>
+            <span id="scan-status" class="scan-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-stack">
+        <nav class="view-tabs" aria-label="Dashboard views">
+          <button id="latest-tab" class="view-tab active" type="button">Latest</button>
+          <button id="research-tab" class="view-tab" type="button">Research</button>
+        </nav>
+
+        <section id="score-explanation-box" class="score-explanation-box"></section>
+
+        <section id="notice-banner" class="notice-banner hidden"></section>
+
+        <div id="latest-view" class="view-panel">
+        <section class="grid-section">
+          <div class="section-heading">
+            <h2>Top Candidates</h2>
+            <span id="qualified-count" class="section-meta"></span>
+          </div>
+          <div id="dashboard-preview-banner" class="dashboard-preview-banner hidden"></div>
+          <div id="latest-controls" class="latest-controls"></div>
+          <div id="stock-grid" class="stock-grid"></div>
+        </section>
+
+        <section class="chart-section">
+          <div class="section-heading">
+            <h2>30-Day Relative Momentum</h2>
+            <span class="section-meta">Normalized to 100 at each stock's starting point</span>
+          </div>
+          <div class="chart-frame chart-frame-large">
+            <canvas id="comparison-chart"></canvas>
+          </div>
+        </section>
+
+        <section id="detail-section" class="detail-section hidden">
+          <div class="section-heading">
+            <div>
+              <h2 id="detail-title">Detail</h2>
+              <span id="detail-subtitle" class="section-meta"></span>
+            </div>
+            <div id="detail-badges" class="badge-row"></div>
+          </div>
+          <div class="detail-grid">
+            <div class="chart-frame chart-frame-detail">
+              <canvas id="detail-chart"></canvas>
+            </div>
+            <div class="detail-sidebar">
+              <div class="detail-panel">
+                <h3>Score Breakdown</h3>
+                <div id="score-breakdown" class="kv-list"></div>
+              </div>
+              <div class="detail-panel">
+                <h3>Raw Inputs</h3>
+                <div id="raw-inputs" class="kv-list"></div>
+              </div>
+              <div class="detail-panel">
+                <h3>Recent Filing Signals</h3>
+                <div id="filing-signals" class="filing-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="detail-table-wrap">
+            <table class="detail-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Close</th>
+                  <th>Volume</th>
+                  <th>Day Change</th>
+                </tr>
+              </thead>
+              <tbody id="price-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+
+        <section id="research-view" class="research-view view-panel hidden">
+          <div class="section-heading">
+            <div>
+              <h2>Historical Research</h2>
+              <span id="research-summary" class="section-meta"></span>
+            </div>
+            <button id="refresh-research-button" class="run-scan-button secondary" type="button">Refresh</button>
+          </div>
+          <div id="research-error" class="notice-banner hidden"></div>
+          <div id="research-view-switcher" class="research-view-switcher" aria-label="Research views"></div>
+          <div class="research-layout">
+            <aside class="research-sidebar">
+              <h3>Previous Scans</h3>
+              <div id="scan-history-list" class="scan-history-list"></div>
+            </aside>
+            <div class="research-main">
+              <div id="db-status-panel" class="research-panel"></div>
+              <div id="observation-table-panel" class="research-panel"></div>
+              <div id="scan-detail-panel" class="research-panel"></div>
+              <div id="ticker-history-panel" class="research-panel"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
