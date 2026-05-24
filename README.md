@@ -29,76 +29,102 @@ SQLite is server-side only and does not replace the JSON cache or existing API s
 - **Alpha Vantage**: free API key, no credit card required.
 - **SEC EDGAR**: free, no API key required, with a declared SEC-friendly user-agent string.
 
-## Setup
+## Quick Start
 
-1. Install Node.js 20+ or newer.
-2. Copy `.env.example` to `.env`.
-3. Fill in `ALPHA_VANTAGE_API_KEY`.
-4. Update `SEC_USER_AGENT` with a real contact email.
-5. Install dependencies:
+### Prerequisites
+
+Install Node.js 20 or newer:
+[https://nodejs.org/](https://nodejs.org/)
+
+Confirm Node and npm are available:
 
 ```bash
+node --version
+npm --version
+```
+
+### Install
+
+Clone the repository, then install dependencies:
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
 npm install
 ```
 
-## Environment Variables
+### Configure Environment
 
-Everything lives in `.env`:
+Copy the example environment file:
 
-- `PORT`: local web port, default `3000`
-- `APP_TIMEZONE`: scheduler timezone, default `America/Chicago`
-- `OPEN_BROWSER_ON_START`: `true` or `false`
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` and set:
+
 - `ALPHA_VANTAGE_API_KEY`: free key from [Alpha Vantage](https://www.alphavantage.co/support/#api-key)
-- `REQUEST_USER_AGENT_BROWSER`: browser-style header for Yahoo/Finviz requests
-- `SEC_USER_AGENT`: app name plus contact email for SEC requests
+- `SEC_USER_AGENT`: app name plus a real contact email, for example `StockResearchApp/1.0 you@example.com`
+- `PORT`: optional local web port, defaults to `3000`
+- `APP_TIMEZONE`: scheduler timezone, defaults to `America/Chicago`
+- `OPEN_BROWSER_ON_START`: `true` to open the dashboard automatically, `false` to open it manually
+- `REQUEST_USER_AGENT_BROWSER`: optional browser-style header for Yahoo/Finviz requests
 
-## Running the App
+### Run
 
-Start the server and scheduler:
+Start the web server, dashboard, and weekday scheduler:
 
 ```bash
 npm start
 ```
 
-Run a manual scan without waiting for 06:30:
+Then open:
 
-```bash
-node src/scripts/runScan.js
+```text
+http://localhost:3000
 ```
 
-Force a fresh Finviz universe instead of reusing today's cached one:
+If you changed `PORT`, use that port instead.
+
+On first startup, if no cached results exist yet, the app starts a background scan. A scan can take several minutes because the app intentionally waits between external data-source requests.
+
+### Run A Manual Scan
 
 ```bash
-node src/scripts/runScan.js --refresh-universe
+npm run scan
 ```
 
-Run the focused tests:
+Force a fresh Finviz universe instead of reusing today's cached universe:
+
+```bash
+npm run scan -- --refresh-universe
+```
+
+### Test
 
 ```bash
 npm test
 ```
 
-Update future outcome measurements for stored observations:
+### Useful Maintenance Commands
 
 ```bash
-node src/scripts/updateOutcomes.js
+npm run update-outcomes
+npm run inspect-db
+npm run export-research
 ```
 
-Inspect the research database:
-
-```bash
-node src/scripts/inspectResearchDb.js
-```
-
-Export research tables to CSV files under `exports/`:
-
-```bash
-node src/scripts/exportResearchData.js
-```
+Generated local files are written under `cache/`, `data/`, `results/`, `logs/`, and `exports/`.
 
 ## Tuning the Strategy
 
-All thresholds live in [src/config.js](C:/Users/black/OneDrive/Documents/New%20project/src/config.js):
+All thresholds live in [src/config.js](src/config.js):
 
 - `MARKET_CAP_MIN`
 - `MARKET_CAP_MAX`
